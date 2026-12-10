@@ -1,4 +1,4 @@
-package com.careercompass.dto;
+package com.careercompass.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

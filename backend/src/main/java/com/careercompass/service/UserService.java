@@ -1,8 +1,8 @@
 package com.careercompass.service;
 
-import com.careercompass.dto.AuthResponse;
-import com.careercompass.dto.LoginRequest;
-import com.careercompass.dto.RegisterRequest;
+import com.careercompass.dto.request.LoginRequest;
+import com.careercompass.dto.request.RegisterRequest;
+import com.careercompass.dto.response.AuthResponse;
 
 public interface UserService {
 

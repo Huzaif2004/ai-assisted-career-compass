@@ -1,4 +1,4 @@
-package com.careercompass.dto;
+package com.careercompass.dto.response;
 
 public record LoginResponse(
     String jwtToken,

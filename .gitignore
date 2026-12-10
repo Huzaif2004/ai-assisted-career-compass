@@ -28,3 +28,7 @@ desktop.ini
 # Local command scripts (keep the Maven wrapper)
 *.cmd
 !backend/mvnw.cmd
+
+
+data/
+backend/data/
