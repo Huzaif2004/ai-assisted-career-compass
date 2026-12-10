@@ -7,11 +7,11 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.careercompass.dto.AuthResponse;
-import com.careercompass.dto.LoginRequest;
-import com.careercompass.dto.LoginResponse;
-import com.careercompass.dto.RegisterRequest;
-import com.careercompass.dto.RotationResult;
+import com.careercompass.dto.request.LoginRequest;
+import com.careercompass.dto.request.RegisterRequest;
+import com.careercompass.dto.response.AuthResponse;
+import com.careercompass.dto.response.LoginResponse;
+import com.careercompass.dto.response.RotationResult;
 import com.careercompass.exceptions.InvalidEmailException;
 import com.careercompass.exceptions.InvalidPasswordException;
 import com.careercompass.exceptions.InvalidTokenException;
@@ -116,14 +116,13 @@ public class UserServiceImpl implements UserService {
     public void logout(String accessToken, String refreshToken) {
         refreshTokenService.revoke(refreshToken);
         if (accessToken != null) {
-        try {
-            Claims claims = jwtUtil.parse(accessToken);
-            System.out.println("Blacklisting access token for user ID: " + claims.getId() + " with expiration: " + claims.getExpiration());
-            blackListService.blackList(claims.getId(), claims.getExpiration());
-        } catch (JwtException | IllegalArgumentException e) {
-            // expired or invalid: nothing to blacklist
+            try {
+                Claims claims = jwtUtil.parse(accessToken);
+                blackListService.blackList(claims.getId(), claims.getExpiration());
+            } catch (JwtException | IllegalArgumentException e) {
+                // expired or invalid: nothing to blacklist
+            }
         }
-    }
     }
 
 }

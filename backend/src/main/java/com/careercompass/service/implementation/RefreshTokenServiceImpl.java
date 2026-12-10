@@ -17,7 +17,7 @@ import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.stereotype.Service;
 
-import com.careercompass.dto.RotationResult;
+import com.careercompass.dto.response.RotationResult;
 import com.careercompass.service.RefreshTokenService;
 
 @Service

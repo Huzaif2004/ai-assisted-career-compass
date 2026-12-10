@@ -3,7 +3,7 @@ package com.careercompass.service;
 import java.time.Duration;
 import java.util.Optional;
 
-import com.careercompass.dto.RotationResult;
+import com.careercompass.dto.response.RotationResult;
 
 public interface RefreshTokenService {
     String issueRefreshToken(Long userId);
@@ -14,5 +14,4 @@ public interface RefreshTokenService {
 
     Duration getTtl();
 
-    
 }
